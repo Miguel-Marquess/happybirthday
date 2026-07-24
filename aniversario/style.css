@@ -1,0 +1,787 @@
+/* =========================================================
+   VARIÁVEIS GLOBAIS - Paleta rosa / branco / dourado / vermelho
+   ========================================================= */
+:root {
+  --color-white: #fffaf8;
+  --color-cream: #fff5f2;
+  --color-pink-light: #ffe4e9;
+  --color-pink: #ffb6c1;
+  --color-pink-deep: #ff7f9f;
+  --color-red: #d94560;
+  --color-red-deep: #b93250;
+  --color-gold: #d4af7a;
+  --color-gold-light: #f3e0bb;
+  --color-text: #5a3a42;
+  --color-text-soft: #8a6570;
+
+  --font-title: 'Great Vibes', cursive;
+  --font-heading: 'Cormorant Garamond', serif;
+  --font-body: 'Montserrat', sans-serif;
+
+  --transition-slow: 1s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-medium: 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 0.3s ease;
+}
+
+/* =========================================================
+   RESET & BASE
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Evita "bounce" estranho no Safari iOS afetando o layout */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-text);
+  background: linear-gradient(180deg, #fff8f6 0%, #fff0f2 100%);
+  overflow-x: hidden;
+  /* respeita a área segura do iPhone (notch / home indicator) */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* =========================================================
+   CANVAS DE FUNDO (partículas / brilho / corações discretos)
+   ========================================================= */
+#bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* =========================================================
+   SEÇÕES GERAIS
+   ========================================================= */
+.section {
+  position: relative;
+  z-index: 1;
+  padding: 90px 24px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  text-align: center;
+  color: var(--color-red-deep);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: var(--color-text-soft);
+  font-size: 0.95rem;
+  font-weight: 300;
+  margin-bottom: 50px;
+  letter-spacing: 0.3px;
+}
+
+/* Animação de revelar conforme rola a página */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* =========================================================
+   1. TELA INICIAL (INTRO)
+   ========================================================= */
+.intro-section {
+  min-height: 100vh;
+  min-height: 100svh; /* melhor suporte em Safari iOS */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 24px;
+}
+
+.floating-hearts-intro {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  max-width: 640px;
+  animation: fadeInUp 1.4s ease both;
+}
+
+.pre-title {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  margin-bottom: 18px;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.3s forwards;
+}
+
+.intro-title {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: clamp(2.3rem, 9vw, 4rem);
+  line-height: 1.25;
+  color: var(--color-red-deep);
+}
+
+.intro-title .highlight {
+  font-family: var(--font-title);
+  font-size: clamp(3rem, 12vw, 5.5rem);
+  color: var(--color-red);
+  display: inline-block;
+  line-height: 1;
+  margin: 6px 0;
+}
+
+.heart-emoji {
+  display: inline-block;
+  animation: heartbeat 1.6s ease-in-out infinite;
+  margin-left: 6px;
+}
+
+.intro-subtitle {
+  margin-top: 22px;
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--color-text-soft);
+  line-height: 1.7;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.6s forwards;
+}
+
+.btn-primary {
+  margin-top: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background: linear-gradient(135deg, var(--color-red) 0%, var(--color-pink-deep) 100%);
+  color: #fff;
+  border-radius: 50px;
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  box-shadow: 0 12px 30px -8px rgba(217, 69, 96, 0.55);
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.9s forwards;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+  box-shadow: 0 6px 16px -6px rgba(217, 69, 96, 0.55);
+}
+
+.btn-heart {
+  font-size: 1rem;
+  animation: heartbeat 1.6s ease-in-out infinite;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 1.4s forwards;
+}
+
+.scroll-hint span {
+  display: block;
+  width: 22px;
+  height: 34px;
+  border: 2px solid var(--color-pink-deep);
+  border-radius: 14px;
+  position: relative;
+}
+
+.scroll-hint span::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  background: var(--color-pink-deep);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  animation: scrollDot 1.6s ease infinite;
+}
+
+/* =========================================================
+   CONTEÚDO DA SURPRESA (escondido até clicar no botão)
+   ========================================================= */
+.surprise-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.surprise-content.is-open {
+  max-height: none;
+  overflow: visible;
+  opacity: 1;
+}
+
+/* =========================================================
+   2. GALERIA / CARROSSEL
+   ========================================================= */
+.gallery-section {
+  text-align: center;
+}
+
+.carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.carousel-track-wrapper {
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 20px 45px -20px rgba(185, 50, 80, 0.35);
+  border: 4px solid #fff;
+  flex: 1;
+  aspect-ratio: 3 / 4;
+  background: var(--color-pink-light);
+}
+
+.carousel-track {
+  display: flex;
+  height: 100%;
+  transition: transform var(--transition-medium);
+}
+
+.carousel-slide {
+  min-width: 100%;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-btn {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-red);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 18px -8px rgba(185, 50, 80, 0.35);
+  transition: transform var(--transition-fast);
+}
+
+.carousel-btn:active {
+  transform: scale(0.9);
+}
+
+.carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-pink);
+  opacity: 0.5;
+  transition: all var(--transition-fast);
+}
+
+.dot.active {
+  opacity: 1;
+  width: 22px;
+  border-radius: 4px;
+  background: var(--color-red);
+}
+
+/* =========================================================
+   3. LINHA DO TEMPO
+   ========================================================= */
+.timeline {
+  position: relative;
+  max-width: 640px;
+  margin: 0 auto;
+  padding-left: 30px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 9px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-gold), var(--color-pink-deep));
+  opacity: 0.5;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 36px;
+  padding-left: 30px;
+}
+
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -30px;
+  top: 0;
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  background: #fff;
+  border: 2px solid var(--color-pink-deep);
+  border-radius: 50%;
+}
+
+.timeline-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 22px;
+  box-shadow: 0 12px 30px -18px rgba(90, 58, 66, 0.35);
+  transition: transform var(--transition-fast);
+}
+
+.timeline-card:active {
+  transform: scale(0.99);
+}
+
+.timeline-date {
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.timeline-card h3 {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  color: var(--color-red-deep);
+  margin: 6px 0 8px;
+  font-weight: 600;
+}
+
+.timeline-card p {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: var(--color-text-soft);
+  line-height: 1.6;
+}
+
+/* =========================================================
+   4. CARTA
+   ========================================================= */
+.letter-section {
+  text-align: center;
+}
+
+.letter-envelope {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.letter-paper {
+  background: #fffdfb;
+  background-image:
+    linear-gradient(#fff 0, #fff 100%);
+  border-radius: 6px;
+  padding: 40px 32px;
+  text-align: left;
+  box-shadow: 0 25px 60px -25px rgba(90, 58, 66, 0.4);
+  border: 1px solid var(--color-gold-light);
+  position: relative;
+}
+
+.letter-paper::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  border: 1px solid var(--color-pink-light);
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.letter-greeting {
+  font-family: var(--font-title);
+  font-size: 2rem;
+  color: var(--color-red);
+  margin-bottom: 18px;
+}
+
+.letter-paper p {
+  font-size: 0.95rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--color-text);
+  margin-bottom: 16px;
+}
+
+.letter-signature {
+  margin-top: 24px;
+  font-style: italic;
+  color: var(--color-text-soft);
+}
+
+.letter-signature span {
+  font-family: var(--font-title);
+  font-size: 1.5rem;
+  color: var(--color-red);
+  font-style: normal;
+}
+
+/* =========================================================
+   5. CONTADOR
+   ========================================================= */
+.counter-section {
+  text-align: center;
+}
+
+.counter-box {
+  background: linear-gradient(135deg, #fff 0%, var(--color-pink-light) 100%);
+  max-width: 340px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  border-radius: 26px;
+  box-shadow: 0 20px 45px -22px rgba(185, 50, 80, 0.4);
+  border: 1px solid var(--color-gold-light);
+}
+
+.counter-number {
+  font-family: var(--font-heading);
+  font-size: clamp(3.2rem, 14vw, 4.5rem);
+  font-weight: 700;
+  color: var(--color-red-deep);
+  line-height: 1;
+}
+
+.counter-label {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+.counter-details {
+  margin-top: 22px;
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+  font-weight: 300;
+}
+
+/* =========================================================
+   6. 5 COISAS QUE EU AMO EM VOCÊ
+   ========================================================= */
+.love-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.love-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 28px 22px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 15px 35px -20px rgba(90, 58, 66, 0.35);
+  transition: transform var(--transition-fast);
+}
+
+.love-card:active {
+  transform: translateY(-4px);
+}
+
+.love-number {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--color-gold);
+  opacity: 0.7;
+}
+
+.love-icon {
+  font-size: 2.1rem;
+  display: block;
+  margin-bottom: 14px;
+}
+
+.love-card h3 {
+  font-family: var(--font-heading);
+  color: var(--color-red-deep);
+  font-size: 1.3rem;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.love-card p {
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+/* =========================================================
+   MÚSICA (botão flutuante)
+   ========================================================= */
+.music-player {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 100;
+  padding-top: env(safe-area-inset-top);
+}
+
+#music-toggle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 8px 20px -8px rgba(185, 50, 80, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-red);
+  font-size: 1.2rem;
+  transition: transform var(--transition-fast);
+}
+
+#music-toggle.playing {
+  animation: spinSlow 5s linear infinite;
+  color: var(--color-red-deep);
+}
+
+#music-toggle:active {
+  transform: scale(0.9);
+}
+
+/* =========================================================
+   8. FINAL
+   ========================================================= */
+.final-section {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #fff5f2 0%, #ffe4e9 100%);
+}
+
+#fireworks-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.final-hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.final-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  padding: 0 20px;
+}
+
+.final-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 6vw, 2.4rem);
+  color: var(--color-red-deep);
+  font-weight: 600;
+  margin-bottom: 20px;
+  line-height: 1.4;
+}
+
+.final-text {
+  font-size: 1rem;
+  font-weight: 300;
+  color: var(--color-text-soft);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+
+.final-love {
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  color: var(--color-red);
+}
+
+.beating-heart {
+  display: inline-block;
+  animation: heartbeat 1.4s ease-in-out infinite;
+}
+
+/* =========================================================
+   PARTÍCULAS DE CORAÇÃO (usadas em JS - classe genérica)
+   ========================================================= */
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  color: var(--color-pink-deep);
+  opacity: 0.7;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  will-change: transform, opacity;
+}
+
+/* =========================================================
+   ANIMAÇÕES (keyframes)
+   ========================================================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  60% { transform: scale(1); }
+}
+
+@keyframes scrollDot {
+  0% { opacity: 1; top: 6px; }
+  100% { opacity: 0; top: 18px; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh) translateX(var(--drift, 20px)) rotate(25deg);
+    opacity: 0;
+  }
+}
+
+/* =========================================================
+   RESPONSIVO - ajustes finos para telas pequenas
+   ========================================================= */
+@media (max-width: 480px) {
+  .section {
+    padding: 70px 18px;
+  }
+
+  .carousel {
+    gap: 8px;
+  }
+
+  .carousel-btn {
+    width: 34px;
+    height: 34px;
+    font-size: 0.75rem;
+  }
+
+  .letter-paper {
+    padding: 30px 22px;
+  }
+
+  .timeline {
+    padding-left: 24px;
+  }
+}
+
+/* Reduz movimento para quem prefere (acessibilidade) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

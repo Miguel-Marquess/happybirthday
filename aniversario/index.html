@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <!-- viewport-fit=cover ajuda no Safari do iPhone (notch / safe areas) -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#fff0f3" />
+  <title>Feliz Aniversário, Meu Amor ❤️</title>
+
+  <!-- Fontes românticas via Google Fonts (apenas fontes, não é framework/lib de código) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================= -->
+  <!-- CANVAS DE FUNDO: partículas / brilho / corações -->
+  <!-- ============================================= -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- ============================================= -->
+  <!-- BOTÃO FLUTUANTE DE MÚSICA -->
+  <!-- ============================================= -->
+  <div class="music-player">
+    <audio id="bg-music" loop preload="none">
+      <source src="music/music.mp3" type="audio/mpeg" />
+    </audio>
+    <button id="music-toggle" aria-label="Tocar música">
+      <span class="music-icon">♪</span>
+    </button>
+  </div>
+
+  <!-- ============================================= -->
+  <!-- 1. TELA INICIAL -->
+  <!-- ============================================= -->
+  <section id="intro" class="section intro-section">
+    <div class="floating-hearts-intro" aria-hidden="true"></div>
+
+    <div class="intro-content">
+      <p class="pre-title">Para a pessoa mais especial da minha vida</p>
+      <h1 class="intro-title">
+        Feliz Aniversário,<br />
+        <span class="highlight">Meu Amor</span>
+        <span class="heart-emoji">❤️</span>
+      </h1>
+      <p class="intro-subtitle">Hoje você celebra mais um ano de vida,<br />E eu celebro por ter você.</p>
+
+      <button id="open-surprise" class="btn-primary">
+        <span>Abrir nossa surpresa</span>
+        <span class="btn-heart">♥</span>
+      </button>
+    </div>
+
+    <div class="scroll-hint" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- Todo o conteúdo abaixo fica oculto até o botão ser clicado -->
+  <div id="surprise-content" class="surprise-content">
+
+    <!-- ============================================= -->
+    <!-- 2. GALERIA DE FOTOS -->
+    <!-- ============================================= -->
+    <section id="gallery" class="section gallery-section reveal-on-scroll">
+      <h2 class="section-title">Eu te amo, meu amor❤️</h2>
+
+      <div class="carousel">
+        <button class="carousel-btn prev" id="carousel-prev" aria-label="Foto anterior">&#10094;</button>
+
+        <div class="carousel-track-wrapper">
+          <!--
+            GALERIA: para adicionar mais fotos, basta:
+            1) colocar o arquivo na pasta /images
+            2) adicionar uma nova <div class="carousel-slide"><img src="images/fotoX.jpg" ...></div> abaixo
+            (o JavaScript já é feito para se adaptar automaticamente à quantidade de slides)
+          -->
+          <div class="carousel-track" id="carousel-track">
+            <div class="carousel-slide">
+              <img src="images/foto1.jpeg" alt="Foto especial 1" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/foto2.jpeg" alt="Foto especial 2" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/foto3.jpeg" alt="Foto especial 3" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/foto4.jpeg" alt="Foto especial 4" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/foto5.jpeg" alt="Foto especial 5" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/foto6.jpeg" alt="Foto especial 5" loading="lazy" />
+            </div>
+            <div class="carousel-slide">
+              <img src="images/foto7.jpeg" alt="Foto especial 5" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-btn next" id="carousel-next" aria-label="Próxima foto">&#10095;</button>
+      </div>
+
+      <div class="carousel-dots" id="carousel-dots"></div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 3. LINHA DO TEMPO -->
+    <!-- ============================================= -->
+    <section id="timeline" class="section timeline-section reveal-on-scroll">
+      <h2 class="section-title">Nossa Linha do Tempo</h2>
+      <p class="section-subtitle">Os momentos que escrevemos juntos</p>
+
+      <div class="timeline">
+        <!--
+          Para adicionar/editar momentos, basta copiar um .timeline-item
+          e trocar o ícone, título e descrição.
+        -->
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot">💫</div>
+          <div class="timeline-card">
+            <span class="timeline-date">O começo</span>
+            <h3>Quando nos conhecemos</h3>
+            <p>Nem eu acreditei. Tu é linda demais.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot">💌</div>
+          <div class="timeline-card">
+            <span class="timeline-date">O primeiro passo</span>
+            <h3>Nosso primeiro encontro</h3>
+            <p>As borboletas no estômago e a certeza de que eu queria te ver de novo.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item reveal-on-scroll">
+          <div class="timeline-dot">🌹</div>
+          <div class="timeline-card">
+            <span class="timeline-date">Hoje</span>
+            <h3>Comemorando você</h3>
+            <p>E hoje, o tanto que eu te amo é imensurável. E o presente quem me da é você, por escolher ficar comigo.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 4. CARTA -->
+    <!-- ============================================= -->
+    <section id="letter" class="section letter-section reveal-on-scroll">
+      <h2 class="section-title">Uma Carta Para Você</h2>
+
+      <div class="letter-envelope" id="letter-envelope">
+        <div class="letter-paper">
+          <p class="letter-greeting">Minha vida,</p>
+
+          <p>
+            Hoje é o seu dia, mas eu sou quem se sente presenteado. Presenteado por ter você
+            na minha vida, por dividir os meus dias com a pessoa mais incrível que eu já conheci.
+          </p>
+
+          <p>
+            Queria que você soubesse o quanto o seu sorriso muda o meu dia, o quanto cada
+            gesto seu me faz querer ser uma pessoa melhor. Você trouxe leveza para os meus dias
+            e cor para os momentos mais simples, e eu sou muito grato por ter você em minha vida.
+          </p>
+
+          <p>
+            Não existe presente que traduza o tamanho da minha gratidão por você existir e por
+            escolher estar ao meu lado, todos os dias, do jeito que só nós entendemos.
+          </p>
+
+          <p>
+            Que esse novo ano da sua vida seja repleto de motivos para sorrir, e que eu possa
+            estar presente em cada um deles, te amando cada dia um pouco mais.
+          </p>
+
+          <p class="letter-signature">
+            Com todo o meu amor,<br />
+            <span>Seu namorado analfabeto</span> 🤍
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 5. CONTADOR DE DIAS JUNTOS -->
+    <!-- ============================================= -->
+    <section id="counter" class="section counter-section reveal-on-scroll">
+      <h2 class="section-title">Tempo desde o nosso primeiro beijo</h2>
+      <p class="section-subtitle">E não vejo a hora de dar mais...</p>
+
+      <div class="counter-box">
+        <div class="counter-number" id="days-counter">0</div>
+        <div class="counter-label">dias</div>
+      </div>
+
+      <div class="counter-details" id="counter-details">
+        <!-- preenchido via JS: anos, meses e dias -->
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 6. 5 COISAS QUE EU AMO EM VOCÊ -->
+    <!-- ============================================= -->
+    <section id="love-list" class="section love-list-section reveal-on-scroll">
+      <h2 class="section-title">5 Coisas Que Eu Amo em Você</h2>
+
+      <div class="love-cards">
+        <div class="love-card reveal-on-scroll">
+          <span class="love-number">01</span>
+          <span class="love-icon">😊</span>
+          <h3>Seu sorriso</h3>
+          <p>Eu simplesmente amo ver você sorrir</p>
+        </div>
+
+        <div class="love-card reveal-on-scroll">
+          <span class="love-number">02</span>
+          <span class="love-icon">💇‍♀️</span>
+          <h3>Seu cabelo</h3>
+          <p>Eu amo cheirar e tocar no seu cabelo. Ele é LINDO</p>
+        </div>
+
+        <div class="love-card reveal-on-scroll">
+          <span class="love-number">03</span>
+          <span class="love-icon">😄</span>
+          <h3>Seu humor</h3>
+          <p>Você é muito engraçada mulherzinha.</p>
+        </div>
+
+        <div class="love-card reveal-on-scroll">
+          <span class="love-number">04</span>
+          <span class="love-icon">🎤</span>
+          <h3>Sua síndrome de Kanye West</h3>
+          <p>Você tem bipolaridade extrema, mas eu amo isso em você.</p>
+        </div>
+
+        <div class="love-card reveal-on-scroll">
+          <span class="love-number">05</span>
+          <span class="love-icon">❤️</span>
+          <h3>Você</h3>
+          <p>Eu simplesmente te amo. EU TE AMO.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================= -->
+    <!-- 8. FINAL -->
+    <!-- ============================================= -->
+    <section id="final" class="section final-section reveal-on-scroll">
+      <canvas id="fireworks-canvas"></canvas>
+
+      <div class="final-hearts" aria-hidden="true"></div>
+
+      <div class="final-content">
+        <h2 class="final-title">Obrigado por fazer parte da minha vida.</h2>
+        <p class="final-text">
+          Você é incrível e eu agradeço muito por te ter.<br />
+          Eu te quero ao meu lado para sempre.<br />
+          Feliz aniversário, meu amor❤️
+        </p>
+        <p class="final-love">Eu te amo, Maria de Lourdes<span class="beating-heart">❤️</span></p>
+      </div>
+    </section>
+
+  </div><!-- /#surprise-content -->
+
+  <script src="script.js"></script>
+</body>
+</html>
