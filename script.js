@@ -146,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
     partes.push(`${dias} dia${dias !== 1 ? 's' : ''}`);
 
     document.getElementById('counter-details').textContent =
-      `Isso equivale a ${partes.join(', ')} te degustando 😋`;
+      `Isso equivale a ${partes.join(', ')} me sentinho especial tendo você 🌹`;
   }
 
   atualizarContador();
